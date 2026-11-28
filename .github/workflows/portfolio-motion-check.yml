@@ -1,0 +1,19 @@
+name: Portfolio motion candidate
+on:
+  pull_request:
+    paths:
+      - 'worker-portfolio-2026/evolution/**'
+      - '.github/workflows/portfolio-motion-check.yml'
+permissions:
+  contents: read
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: node --check worker-portfolio-2026/evolution/apply-motion.mjs
+      - run: node --test worker-portfolio-2026/evolution/apply-motion.test.mjs
