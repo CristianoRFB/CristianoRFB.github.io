@@ -1,0 +1,24 @@
+[
+  {
+    "id": "clinica-estetica",
+    "title": "Clínica de estética — landing page",
+    "repo": "CristianoRFB/landing-page-clinica-estetica",
+    "ref": "bd5f950527adc5b8f4833d10a4b1f39dc57775ed",
+    "path": "assets/landing-page-preview.png",
+    "alt": "Prévia versionada da página de estética com título e apresentação dos tratamentos",
+    "blob": "172b853d256b6d532c5c6b86862e4e17011ba7c6",
+    "kind": "versioned project preview; capture provenance not independently verified",
+    "license": "Existing public project asset; preserve project attribution; review third-party imagery rights before release"
+  },
+  {
+    "id": "caravana",
+    "title": "Caravana 77",
+    "repo": "CristianoRFB/Caravana",
+    "ref": "6db7860110aa046884a25406de12d52a5311ede0",
+    "path": "docs/screens/2026-10-22/saas.jpg",
+    "alt": "Captura da página comercial Caravana 77, com apresentação da plataforma e painel ilustrativo",
+    "blob": "8d44b237baa5b11b89dd136c033b1e082f038178",
+    "kind": "versioned screenshot, historical",
+    "license": "Existing public project asset; preserve project attribution; review third-party imagery rights before release"
+  }
+]

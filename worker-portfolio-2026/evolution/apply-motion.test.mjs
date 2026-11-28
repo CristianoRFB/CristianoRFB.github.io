@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {applyWorkerPatch,loadAssets} from './apply-motion.mjs';
+const assets=await loadAssets();
+const home='<html><head></head><body><div class="hero-desc"></div><article class="project"><img src="https://raw.githubusercontent.com/CristianoRFB/Caravana/main/referencias/caravana77_referencias/01_landing_publica.png" loading="lazy" alt="Referência visual da landing pública da plataforma Caravana 77"><div class="visual-overlay"></div><span class="screen-note">Referência visual do projeto</span></article></body></html>';
+const review="<html><head></head><body><script>const c=el('article','','card case');c.append(x);</script></body></html>";
+const tail="export default {async fetch(req,env){const u=new URL(req.url),p=u.pathname.replace(/\\/+$/,'')||'/';return new Response('existing')}}";
+const base='const html = '+JSON.stringify(home)+';\nconst reviewsPage='+JSON.stringify(review)+';\n'+tail;
+test('adds local JPEG route, both pages and preserves original handler',()=>{const out=applyWorkerPatch(base,assets);assert.ok(out.includes('/media/portfolio/caravana-20261128.jpg'));assert.ok(out.includes('/media/portfolio/clinica-estetica-20261128.jpg'));assert.ok(out.includes('return new Response(\'existing\')'));assert.ok(out.includes('prefers-reduced-motion'));assert.ok(out.includes('frame.remove()'));assert.throws(()=>applyWorkerPatch(out,assets))});
+test('fails closed on stale or malformed baseline',()=>{assert.throws(()=>applyWorkerPatch('const html="old";',assets));assert.throws(()=>applyWorkerPatch(base.replace('card case','wrong'),assets));assert.throws(()=>applyWorkerPatch(base,{...assets,caravana:{...assets.caravana,base64:'fake'}}))});
